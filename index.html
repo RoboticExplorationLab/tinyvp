@@ -2,245 +2,407 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="TinyVP: visuomotor policies that run entirely on a microcontroller.">
-<title>TinyVP project page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="TinyVP-Net: visuomotor policies that run entirely on a microcontroller.">
+<title>TinyVP-Net</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: an academic project page in the style of the CSAIL Joga and Contact-UAN pages
-   IDEA the paper's own figure language: TinyVP-Net orange against DroNet blue, a chip in the loop
-   PICTURE the robot running the one-network policy, full width under the title
-   COLOUR white ground, near-black ink, TinyVP-Net orange leads, DroNet blue supports
-   TYPE Inter Tight display + Inter text
-   LAYOUT laptop: centred title block over a wide teaser video, then 960px sections; phone: one column */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#16181d,#eef0f4);--mute:light-dark(#5b6270,#a3a9b6);--line:light-dark(#e6e8ec,#262a33);--soft:light-dark(#f6f7f9,#171a21);--or:#e8890c;--orsoft:light-dark(#fff4e4,#2b2112);--bl:light-dark(#1f5fd6,#6d9bff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE work: a robotics project page in the manner of the CSAIL Joga and Contact-UAN pages and RAI's Sumo page
+   IDEA the robots on the real chip, shown first and large; the paper's own words underneath
+   PICTURE a full-screen montage of the G1, Go2 and Crazyflie running the policy, with the title over it
+   COLOUR white ground, ink #17202a, grey-blue text, one accent from the paper's TinyVP-Net yellow-orange
+   TYPE Google Sans for titles and labels, Noto Sans for body text
+   LAYOUT hero fills the first screen; then a 760px text column with 1180px video mosaics; phone: one column */
+:root{--bg:#ffffff;--ink:#17202a;--text:#3d4753;--mute:#5d6875;--line:#e7eaee;--soft:#f5f7f9;--accent:#e3870e;--link:#1f63d6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1317;--ink:#eef1f4;--text:#c9d0d8;--mute:#9aa4af;--line:#242b33;--soft:#161c22;--accent:#f2a33a;--link:#7eaaff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1317;--ink:#eef1f4;--text:#c9d0d8;--mute:#9aa4af;--line:#242b33;--soft:#161c22;--accent:#f2a33a;--link:#7eaaff;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-img,video{max-width:100%}
-[hidden]{display:none!important}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
-a{color:var(--bl);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:1040px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.narrow{max-width:760px}
-header{text-align:center;padding-block:56px 28px}
-h1{font:800 clamp(40px,7vw,68px)/1.02 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;margin:0}
-h1 span{color:var(--or)}
-.sub{font:600 clamp(19px,2.6vw,25px)/1.3 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;margin:14px auto 0;max-width:720px}
-.authors{margin:22px auto 0;max-width:820px;font-size:16.5px;line-height:1.6;color:var(--mute)}
-.authors span{display:inline-block;white-space:nowrap;margin:0 9px}
-.aff{color:var(--mute);font-size:14.5px;margin-top:6px}
-.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px}
-.btn:hover{text-decoration:none;opacity:.86}
-.btn.off{background:var(--soft);color:var(--mute);border:1px solid var(--line);cursor:default}
-.btn svg{width:17px;height:17px;fill:currentColor}
-.teaser{max-width:1180px;margin:8px auto 0;padding-left:max(3vw,16px);padding-right:max(3vw,16px)}
-.teaser video{width:100%;max-width:640px;margin:0 auto;border-radius:14px;display:block;background:#000;aspect-ratio:1;object-fit:contain}
-.cap{color:var(--mute);font-size:14.5px;font-style:italic;margin-top:10px;text-align:center}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:40px}
-nav .wrap{display:flex;gap:6px 22px;flex-wrap:wrap;justify-content:center;padding-block:12px;font-size:14.5px;font-weight:500}
-nav a{color:var(--mute)}nav a:hover{color:var(--ink);text-decoration:none}
-section{padding-block:clamp(40px,6vw,76px);border-bottom:1px solid var(--line)}
-.lab{color:var(--or);font-weight:600;font-size:15px;margin:0 0 6px}
-h2{font:700 clamp(27px,4vw,40px)/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 18px;max-width:820px}
-h3{font:700 20px/1.3 "Inter Tight",Inter,sans-serif;margin:0 0 6px}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16.5px/1.7 "Noto Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#0b0f13;color:#fff}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.18) 35%,rgba(0,0,0,.45) 75%,rgba(0,0,0,.7) 100%)}
+.hero-in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px max(4vw,16px) 120px}
+.hero h1{font-family:"Google Sans","Noto Sans",sans-serif;font-weight:500;font-size:clamp(56px,11vw,150px);letter-spacing:.04em;line-height:1;margin:0;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hero .title{font-family:"Google Sans","Noto Sans",sans-serif;font-weight:500;font-size:clamp(21px,3.1vw,40px);line-height:1.22;max-width:900px;margin:18px 0 0;text-shadow:0 1px 18px rgba(0,0,0,.45)}
+.hero .lab{font-family:"Google Sans","Noto Sans",sans-serif;font-size:clamp(15px,1.6vw,19px);margin:20px 0 0;color:rgba(255,255,255,.92)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:rgba(20,24,28,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);color:#fff;font-family:"Google Sans","Noto Sans",sans-serif;font-size:14px;padding:6px 14px;white-space:nowrap}
+.topbar{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(20,24,28,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16)}
+.topbar a,.topbar span{color:#fff;font-family:"Google Sans","Noto Sans",sans-serif;font-size:14px;padding:6px 13px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.topbar a:hover{background:rgba(255,255,255,.14);text-decoration:none}
+.topbar span{opacity:.65}
+.topbar svg{width:14px;height:14px;fill:currentColor}
+.secnav{position:absolute;z-index:1;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:0 16px}
+.secnav a{text-decoration:none}
+.secnav a:hover{background:rgba(255,255,255,.2)}
+.speed{position:absolute;z-index:1;left:max(3vw,16px);bottom:calc(78px + env(safe-area-inset-bottom,0px));font-family:"Google Sans","Noto Sans",sans-serif;font-size:13px;color:rgba(255,255,255,.8)}
+main section{padding:72px max(4vw,16px) 0}
+.col{max-width:760px;margin:0 auto}
+.wide{max-width:1180px;margin:0 auto}
+h2{font-family:"Google Sans","Noto Sans",sans-serif;font-weight:500;color:var(--ink);font-size:clamp(28px,3.6vw,40px);line-height:1.15;letter-spacing:-.01em;margin:0 0 16px}
+h3{font-family:"Google Sans","Noto Sans",sans-serif;font-weight:700;color:var(--ink);font-size:19px;margin:30px 0 6px}
 p{margin:0 0 14px}
-.lead{font-size:18px;color:var(--ink)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:14px;margin:28px 0 6px}
-.stat{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
-.stat b{display:block;font:800 clamp(30px,4.4vw,42px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;color:var(--or);white-space:nowrap}
-.stat span{display:block;color:var(--mute);font-size:14px;margin-top:8px;line-height:1.4}
-.abs{background:var(--soft);border-radius:14px;padding:24px 26px;border:1px solid var(--line)}
-.abs p:last-child{margin:0}
-figure{margin:26px 0 0}
-figure img{width:100%;display:block;border-radius:12px;background:#fff;padding:clamp(8px,2vw,20px);border:1px solid var(--line)}
-figcaption{color:var(--mute);font-size:14.5px;font-style:italic;margin-top:10px;line-height:1.5}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
-.two.wide{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
-.clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px;margin-top:26px}
-.clip video{width:100%;display:block;border-radius:12px;background:#000;aspect-ratio:1;object-fit:cover}
-.clip.w video{aspect-ratio:16/9}
-.clip p{font-size:14.5px;color:var(--mute);font-style:italic;margin:9px 0 0;line-height:1.45}
-.clip b{font-style:normal;color:var(--ink)}
-.steps{display:grid;gap:14px;margin:22px 0 0;padding:0;list-style:none;counter-reset:s}
-.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;counter-increment:s}
-.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--orsoft);color:var(--or);font-weight:700;display:grid;place-items:center;font-size:15px}
-.strip{overflow-x:auto;border-radius:12px;border:1px solid var(--line);margin-top:22px}
-.strip img{display:block;height:150px;max-width:none !important;width:auto;image-rendering:pixelated}
-.tw{overflow-x:auto;margin-top:18px}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600;color:var(--mute);font-size:14px}
-td.n{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
-.qa details{border-bottom:1px solid var(--line);padding:16px 0}
-.qa summary{font-weight:600;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
-.qa summary::after{content:"+";color:var(--or);font-size:22px;line-height:1}
-.qa details[open] summary::after{content:"\2212"}
-.qa details p{margin:10px 0 0;color:var(--mute)}
-pre{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:18px;font-size:13.5px;line-height:1.5;overflow-x:auto;margin:0}
-footer{padding-block:36px 48px;color:var(--mute);font-size:14px;text-align:center}
-@media(max-width:760px){.two,.two.wide{grid-template-columns:minmax(0,1fr)}header{padding-top:36px}.authors span{margin:0 6px}}
-@media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}}
-@media(prefers-reduced-motion:reduce){video{animation:none}}
+b,strong{color:var(--ink);font-weight:600}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin-top:18px;background:var(--soft)}
+summary{cursor:pointer;font-family:"Google Sans","Noto Sans",sans-serif;font-weight:700;color:var(--ink)}
+details p{margin-top:10px}
+.mosaic{display:grid;gap:8px;border-radius:16px;overflow:hidden;margin-top:28px}
+.m3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.m2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{position:relative;background:#000;margin:0}
+.tile video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.tile.sq video{aspect-ratio:1}
+.tile .pill{position:absolute;top:10px;left:10px;font-size:13px;padding:4px 11px;font-weight:700}
+.tile .x{position:absolute;bottom:8px;left:12px;font-family:"Google Sans","Noto Sans",sans-serif;font-size:13px;color:rgba(255,255,255,.85);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.caps{display:grid;gap:10px;margin-top:18px}
+.caps p{margin:0;font-size:15.5px}
+.caps b{font-family:"Google Sans","Noto Sans",sans-serif}
+figure.fig{margin:30px auto 0}
+figure.fig img{display:block;width:100%;height:auto;border-radius:10px;background:#fff}
+figcaption{font-size:14.5px;color:var(--mute);margin-top:10px;line-height:1.55}
+.q{font-family:"Google Sans","Noto Sans",sans-serif;font-size:clamp(20px,2.4vw,25px);line-height:1.35;color:var(--ink);border-left:3px solid var(--accent);padding-left:18px;margin:24px 0}
+.hyp{color:var(--mute);font-style:italic}
+footer{margin-top:80px;border-top:1px solid var(--line);padding:28px max(4vw,16px) 44px;text-align:center;font-size:14px;color:var(--mute)}
+.duo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:36px;align-items:center;margin-top:28px}
+.duo img{display:block;width:100%;height:auto;border-radius:12px}
+.duo h3{margin-top:0}
+.strip{margin-top:14px;overflow-x:auto;border-radius:10px}
+.strip img{display:block;height:auto;width:100%;min-width:640px;image-rendering:pixelated;border-radius:10px}
+.strip-label{font-family:"Google Sans","Noto Sans",sans-serif;font-weight:700;color:var(--ink);font-size:15px;margin:22px 0 0}
+.cmp{margin-top:30px;border:1px solid var(--line);border-radius:14px;padding:20px 22px 18px}
+.cmp-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.cmp-top h3{margin:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--soft)}
+.seg button{font:500 14px "Google Sans","Noto Sans",sans-serif;border:0;background:none;color:var(--mute);padding:7px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 4px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.metric{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.metric:first-of-type{border-top:0}
+.metric .name{font-family:"Google Sans","Noto Sans",sans-serif;font-weight:700;color:var(--ink);font-size:15px;line-height:1.3}
+.metric .name small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.bars{display:grid;gap:5px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 78px;align-items:center;gap:10px}
+.bar .track{height:14px;background:var(--soft);border-radius:4px;overflow:hidden}
+.bar .fill{height:100%;border-radius:4px;transition:width .4s ease}
+.bar .val{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.cmp-note{font-size:14px;color:var(--mute);margin:12px 0 0}
+.bib{position:relative;margin-top:8px}
+.bib pre{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow-x:auto;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);margin:0}
+.bib button{position:absolute;top:10px;right:10px;font:500 13px "Google Sans","Noto Sans",sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;min-height:32px}
+@media(prefers-reduced-motion:reduce){.bar .fill{transition:none}}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}.metric{grid-template-columns:minmax(0,1fr)}.m3,.m2{grid-template-columns:minmax(0,1fr)}.speed{display:none}.secnav{gap:6px}.secnav .pill{font-size:13px;padding:5px 11px}main section{padding-top:56px}.topbar a,.topbar span{padding:6px 10px;font-size:13px}}
 </style>
 </head>
 <body>
+<nav class="topbar" aria-label="Paper resources">
+  <span><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 3v5h5"/></svg>Paper (Soon)</span>
+  <span><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.2-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.5.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>Code (Soon)</span>
+</nav>
 
-<header class="wrap">
-  <h1>Tiny<span>VP</span></h1>
-  <p class="sub">Visuomotor Policies That Run Entirely on a Microcontroller</p>
-  <div class="authors">Robotic Exploration Lab, Massachusetts Institute of Technology</div>
-  <div class="btns">
-    <span class="btn off"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 3v5h5"/></svg>Paper (Soon)</span>
-    <a class="btn" href="#robots"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Videos</a>
-    <span class="btn off"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5 1.4-1.4L6.8 12l3.6-3.6zm6 0l-1.4 1.4 3.6 3.6-3.6 3.6L15 17l5-5z"/></svg>Code (Soon)</span>
+<header class="hero">
+  <video id="hero-video" poster="media/hero_poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+  <div class="hero-in">
+    <h1>TinyVP-Net</h1>
+    <p class="title">Can We Train Visuomotor Policies for Resource&#8209;Constrained Microcontrollers?</p>
+    <p class="lab">Robotic Exploration Lab, Massachusetts Institute of Technology</p>
   </div>
+  <div class="speed">Go2, G1 and Crazyflie, Policy on the Onboard MCU, 1x Speed</div>
+  <nav class="secnav" aria-label="Page sections">
+    <a class="pill" href="#real-world">Real-World Experiments</a>
+    <a class="pill" href="#onboard">Onboard View</a>
+    <a class="pill" href="#question">The Question</a>
+    <a class="pill" href="#tinyvp-net">TinyVP-Net</a>
+    <a class="pill" href="#training">Training</a>
+    <a class="pill" href="#results">Results</a>
+    <a class="pill" href="#simulation">Simulation</a>
+    <a class="pill" href="#citation">Citation</a>
+  </nav>
 </header>
 
-<div class="teaser">
-  <video src="media/one_network.mp4" autoplay muted loop playsinline preload="auto"></video>
-  <p class="cap">A single small network turns the Go2's camera image and body readings into 12 joint targets, 50 times a second (simulation). Insets: the robot's camera and the 32-pixel image the policy sees.</p>
-</div>
-
-<nav><div class="wrap">
-  <a href="#overview">Overview</a><a href="#problem">The Problem</a><a href="#method">Method</a><a href="#results">Results</a><a href="#robots">On Robots</a><a href="#qa">Q &amp; A</a>
-</div></nav>
-
-<section id="overview"><div class="wrap">
-  <p class="lab">Paper Overview</p>
-  <h2>A 168 MHz Chip with 192 KB of RAM Is Enough to See and Act</h2>
-  <p class="lead">We train pixel-to-action policies small enough to run on the STM32F405, the processor of a Crazyflie nano-drone, and evaluate them in closed loop with the chip itself computing every action.</p>
-  <div class="stats">
-    <div class="stat"><b>4.4 ms</b><span>TinyVP-Net inference on the STM32F405</span></div>
-    <div class="stat"><b>7.9 KB</b><span>peak RAM, frames included</span></div>
-    <div class="stat"><b>85.5%</b><span>of the expert's reward over 14 DeepMind Control tasks</span></div>
-    <div class="stat"><b>3.2×</b><span>less time and 2.1× less RAM than DroNet at the same reward</span></div>
+<main>
+<section id="overview">
+  <div class="col">
+    <h2>Paper Overview</h2>
+    <p>We train pixel-to-action policies small enough to run entirely on the STM32F405, the 168 MHz microcontroller with 192 KB of RAM at the heart of a Crazyflie nano-quadrotor. Across 16 simulated tasks, every policy is evaluated with the chip itself computing each action. TinyVP-Net reaches the same closed-loop performance as the best DroNet with 3.1× less inference time and 2.1× less RAM, and transfers zero-shot to a G1 humanoid, a Go2 quadruped, and a Crazyflie.</p>
+    <details>
+      <summary>Abstract</summary>
+      <p>Visuomotor policies have improved rapidly in recent years. However, this progress comes with ever bigger models running on increasingly powerful chips. In this paper, we investigate if we can train successful visuomotor policies under microcontroller (MCU)-level inference-time compute. Surprisingly, we find that naively applying existing TinyML architectures designed for accelerators on an MCU offers competitive results compared to standard encoders that cannot fit on the chip for pixel-based control across 16 tasks covering classical control, locomotion, and manipulation. Interestingly, inference time, not RAM, limits closed-loop pixel-based control on an MCU. We further co-design a family of visuomotor policy networks, which we refer to as TinyVP-Net, for an MCU, which reaches the same closed-loop performance with 3.1× less inference time and 2.1× less RAM than naive TinyML baselines. Finally, we demonstrate that these tiny end-to-end networks trained in simulation can transfer zero-shot to the real world on three different robots: a Crazyflie nano-quadrotor, a Go2 quadruped, and a G1 humanoid.</p>
+    </details>
   </div>
-  <div class="abs" style="margin-top:26px">
-    <h3>Abstract</h3>
-    <p>Visuomotor policies have improved rapidly, but the progress comes with ever bigger models running on more powerful chips. We ask whether successful visuomotor policies can be trained under microcontroller-level inference compute. We find that existing TinyML architectures, scaled down to a microcontroller, are competitive with standard encoders that cannot fit on the chip for pixel-based control across 14 DeepMind Control tasks. Unlike typical TinyML applications, inference speed, rather than RAM, is the main bottleneck for closed-loop control. We co-design TinyVP-Net for the microcontroller, which reaches the same closed-loop performance with 3.2× less inference time and 2.1× less RAM than these baselines, and we show that the tiny policies, trained entirely in simulation, run on real robots.</p>
-  </div>
-</div></section>
+</section>
 
-<section id="problem"><div class="wrap">
-  <p class="lab">The Problem</p>
-  <h2>In Closed Loop, a Slow Network Acts on an Old Image</h2>
-  <div class="two wide">
-    <div>
-      <p>TinyML is usually judged by accuracy at a memory budget. A control policy is judged differently: it computes an action from the latest image every control period while the world keeps moving. The longer inference takes, the older the image the action was computed from.</p>
-      <p>At 32×32 pixels every small network fits in RAM, and RAM is rarely what limits them. Time is. DrQ, a standard pixel-control encoder, fits in memory at 32 px but needs 53.9 ms per action, longer than the 40 ms control period.</p>
-      <p>How much a delay hurts depends on the dynamics: reaching and ball-in-cup barely notice one, while walking, running and spinning tasks lose much of their reward.</p>
+<section id="real-world">
+  <div class="col">
+    <h2>Three Robots, One Microcontroller</h2>
+    <p>We train three end-to-end policies to track a red ball using onboard RGB cameras. All three run on the same STM32F405 studied throughout the paper, trained entirely in simulation and deployed zero-shot.</p>
+  </div>
+  <div class="wide">
+    <div class="duo">
+      <img src="media/fig_hardware.jpg" alt="Camera frames go into the MCU, which drives a G1 humanoid, a Go2 quadruped and a Crazyflie; each robot is shown as a chronophotograph walking or flying toward the red ball." loading="lazy">
+      <div>
+        <h3>From Pixels to Motors on One Chip</h3>
+        <p>Low-resolution camera frames go into the microcontroller, and the microcontroller sends motor-level commands straight to the robot: 29 joint targets on the G1, 12 on the Go2, and thrust and body rates on the Crazyflie.</p>
+        <p>Each row shows one robot over time, older moments fainter, as it closes in on the ball. On the G1 and the Go2, the MCU is the Crazyflie itself, mounted on the robot (zoomed insets). On the Crazyflie, the orange trace is the drone's path as it follows the target.</p>
+      </div>
     </div>
-    <figure style="margin-top:0">
-      <img src="media/fig2_cost.png" alt="Inference time and RAM on the chip for TinyVP-Net, DroNet and DrQ at 32, 64 and 84 pixels, against the 40 ms control period and the RAM limits." loading="lazy">
-      <figcaption>Inference time and peak RAM on the chip. Red lines: the control period and the RAM left next to the flight software.</figcaption>
-    </figure>
+    <div class="mosaic m3">
+      <figure class="tile"><video src="media/g1_real.mp4" autoplay muted loop playsinline preload="metadata"></video><span class="pill">G1 Humanoid</span><span class="x">1x Speed</span></figure>
+      <figure class="tile"><video src="media/go2_real.mp4" autoplay muted loop playsinline preload="metadata"></video><span class="pill">Go2 Quadruped</span><span class="x">1x Speed</span></figure>
+      <figure class="tile"><video src="media/crazyflie_real.mp4" autoplay muted loop playsinline preload="metadata"></video><span class="pill">Crazyflie Nano-Quadrotor</span><span class="x">1x Speed</span></figure>
+    </div>
   </div>
-</div></section>
+  <div class="col">
+    <div class="caps">
+      <p><b>G1 Humanoid:</b> The pixels-to-joints policy takes 233 KB of flash and 7.6 KB of RAM, and runs inference in 12.4 ms. From camera images alone, it drives all 29 joints to walk toward the ball, using only onboard sensing.</p>
+      <p><b>Go2 Quadruped:</b> The pixels-to-joints policy takes 186 KB of flash and 7.9 KB of RAM, and runs inference in 10.6 ms. It turns the camera image and 56 body readings into 12 joint position targets at 50 Hz, and tracks the red ball on the floor.</p>
+      <p><b>Crazyflie Nano-Quadrotor:</b> The pixels-to-thrust policy takes 147 KB of flash and 9.9 KB of RAM. It runs alongside the entire flight stack in 14.0 ms (10.1 ms when the chip runs only the policy), fast enough to fly the robot without its default stabilizing controller while following the red target. The DroNet baseline needs 42.7 ms, too slow to stabilize the Crazyflie's fast dynamics.</p>
+    </div>
+    <h3>Hardware Setup</h3>
+    <p>On the Go2 and G1, the onboard computer down-samples the front camera to 32×32 pixels and sends it to the MCU over USB, and the MCU computes the joint-level controls. On the Crazyflie, the GAP8 processor on the AI deck down-samples the camera image, and policy inference relies entirely on the MCU.</p>
+    <h3>More Runs</h3>
+    <p>The same policies outside the test area, with the ball kicked, carried, and held by hand.</p>
+  </div>
+  <div class="wide">
+    <div class="mosaic m3">
+      <figure class="tile"><video src="media/go2_office.mp4" autoplay muted loop playsinline preload="metadata"></video><span class="pill">Go2 in the Office</span><span class="x">1x Speed</span></figure>
+      <figure class="tile"><video src="media/g1_gantry.mp4" autoplay muted loop playsinline preload="metadata"></video><span class="pill">G1 on the Gantry</span><span class="x">1x Speed</span></figure>
+      <figure class="tile"><video src="media/crazyflie_office.mp4" autoplay muted loop playsinline preload="metadata"></video><span class="pill">Crazyflie in the Office</span><span class="x">1x Speed</span></figure>
+    </div>
+  </div>
+  <div class="col">
+    <div class="caps">
+      <p><b>Go2 in the Office:</b> The quadruped walks toward the ball across the room, then keeps after it as it is kicked around.</p>
+      <p><b>G1 on the Gantry:</b> The humanoid steps after a ball held by hand, with a safety gantry overhead.</p>
+      <p><b>Crazyflie in the Office:</b> The nano-quadrotor holds position on the ball, then follows it as it is carried away.</p>
+    </div>
+  </div>
+</section>
 
-<section id="method"><div class="wrap">
-  <p class="lab">The Method</p>
-  <h2>Distill a Privileged Expert into a Network Shaped by the Chip</h2>
-  <figure style="margin-top:4px">
-    <img src="media/fig1_overview.png" alt="Pipeline: a state-based teacher supervises a pixel-based student, which is quantized to int8 and deployed to the microcontroller, which runs in the loop of the simulator or the real robot." loading="lazy">
-    <figcaption>Tasks span canonical control, locomotion, manipulation and aerial navigation. The student policy runs on the microcontroller in the loop of the simulator, or of the real robot.</figcaption>
+<section id="onboard">
+  <div class="col">
+    <h2>What the Policy Sees</h2>
+    <p>Every policy acts on 32×32-pixel RGB frames, a few hundred colored squares per image. These are the frames the policies received on the real robots, shown at their true resolution and enlarged.</p>
+    <p class="strip-label">Go2 Quadruped, Front Camera</p>
+  </div>
+  <div class="wide">
+    <div class="strip"><img src="media/onboard_go2.jpg" alt="Six 32-pixel frames from the Go2's camera as a person walks the red ball across an office floor." loading="lazy"></div>
+  </div>
+  <div class="col">
+    <p class="strip-label">Crazyflie, AI-Deck Camera</p>
+  </div>
+  <div class="wide">
+    <div class="strip" style="max-width:1000px;margin-left:auto;margin-right:auto"><img src="media/onboard_cf.jpg" alt="Four 32-pixel frames from the Crazyflie's camera with the red ball moving from the right of the image to the left." loading="lazy"></div>
+  </div>
+</section>
+
+<section id="question">
+  <div class="col">
+    <h2>How Much Onboard Compute Does Visuomotor Control Need?</h2>
+    <p>Visuomotor policies have achieved strong results in manipulation, locomotion, and navigation. However, these gains increasingly come from larger models that demand substantial computation and power, so state-of-the-art robots typically either offload inference to off-board compute or carry heavy onboard processors. This approach does not scale down to nano robots, whose payload and power budgets are measured in grams and milliwatts.</p>
+    <p class="q">A dragonfly intercepts flying prey in mid-air, relaying the prey's direction from its visual system to its wing motor centers through only 16 target-selective descending neurons, in a body that weighs under a gram.</p>
+    <p>We study the question at the scale of a microcontroller small enough to fit on a nano robot. We consider closed-loop control problems, in which the policy computes an action from the latest image every control period, and the world keeps evolving in the meantime. In this setting, a task's sensitivity to delayed actions depends on its system dynamics. TinyML designs vision networks for MCUs under memory and latency budgets, but these networks are typically evaluated on open-loop accuracy rather than closed-loop feedback.</p>
+  </div>
+  <figure class="fig col">
+    <img src="media/fig1_overview.png" alt="The task suite, and a pixel student learning from a state teacher, then running as an int8 network on a microcontroller connected to a simulator or a real robot." loading="lazy">
+    <figcaption>In simulation, a student that sees only pixels learns from a teacher that sees the state, while the student's own actions drive the simulator. The student then runs as an 8-bit integer network on a microcontroller, which takes pixels from and sends actions to a simulator or a real robot.</figcaption>
   </figure>
-  <div class="two" style="margin-top:34px">
-    <ol class="steps">
-      <li><div><h3>Train an Expert on State</h3><p>PPO on the simulator's privileged state gives a teacher for every task.</p></div></li>
-      <li><div><h3>Distill to Pixels at the Chip's Latency</h3><p>DAgger trains the pixel student. Delay-aware training collects data at the student's measured chip latency, labels each frame with the action for the moment it takes effect, and gives the previous action as an input.</p></div></li>
-      <li><div><h3>Quantize and Deploy</h3><p>Post-training int8 quantization, then export to an int8 runtime on Arm CMSIS-NN kernels that runs from flash with a static memory plan.</p></div></li>
-      <li><div><h3>Evaluate with the Chip in the Loop</h3><p>The simulator sends each frame to the chip over USB and applies the action it returns. A host build of the same runtime gives bit-identical actions for large-scale evaluation.</p></div></li>
-    </ol>
-    <figure style="margin-top:0">
-      <img src="media/fig4_time.png" alt="DroNet versus TinyVP-Net layer by layer, with the time per stage and the inference time and RAM after each change." loading="lazy">
-      <figcaption>Where DroNet spends the chip's time, and what TinyVP-Net changes: a 4×4 patch stem, plain blocks, and cached features of past frames instead of stored images.</figcaption>
-    </figure>
-  </div>
-</div></section>
+</section>
 
-<section id="results"><div class="wrap">
-  <p class="lab">Results</p>
-  <h2>Same Reward, a Third of the Time</h2>
-  <div class="two wide">
-    <figure style="margin-top:0">
-      <img src="media/fig1_headline.png" alt="Reward against inference time and against RAM for DroNet, MobileNet and TinyVP-Net, with DrQ without delay as a reference line." loading="lazy">
-      <figcaption>Reward over 14 tasks against chip inference time (a) and RAM (b). DrQ is shown without delay, as a ceiling it cannot reach on the chip.</figcaption>
-    </figure>
-    <div>
-      <p>Across 14 tasks, TinyVP-Net reaches 85.5% of the expert's reward in 4.4 ms and 7.9 KB, matching DroNet at 14.2 ms and 17.0 KB. DrQ, which fits neither budget, reaches 89.3% when it is given unlimited time.</p>
-      <div class="tw"><table>
-        <thead><tr><th>Network</th><th>Reward</th><th>Time</th><th>RAM</th></tr></thead>
-        <tbody>
-          <tr><td>TinyVP-Net</td><td class="n">85.5%</td><td class="n">4.4 ms</td><td class="n">7.9 KB</td></tr>
-          <tr><td>DroNet (half width)</td><td class="n">85.8%</td><td class="n">14.2 ms</td><td class="n">17.0 KB</td></tr>
-          <tr><td>DrQ, no delay</td><td class="n">89.3%</td><td class="n">53.9 ms</td><td class="n">25.4 KB</td></tr>
-        </tbody>
-      </table></div>
-      <p style="margin-top:16px">Trained without accounting for delay, DroNet drops to 72.5% on the chip and TinyVP-Net to 80.0%. Training at the measured latency recovers almost all of the loss.</p>
-    </div>
+<section id="tinyvp-net">
+  <div class="col">
+    <h2>TinyVP-Net</h2>
+    <p>We start from DroNet, a ResNet-8 designed for a single frame. A single frame carries no velocity, so our DroNet baseline stacks the last two frames at its input. We then look at where its time and RAM are spent on the chip.</p>
+    <h3>Inference Time</h3>
+    <p>DroNet's stem, a 5×5 convolution with stride 2 followed by max pooling, takes 10.4 of its 14.2 ms, because it is the layer that reads the image at full resolution. TinyVP-Net replaces the stem with a 4×4 convolution with stride 4, which reads every pixel once and only takes 1.0 ms. Its blocks keep DroNet's two 3×3 convolutions but drop the skip path, and the last block drops the kernel weights that only ever read padding.</p>
+    <h3>Peak RAM</h3>
+    <p>Because the baseline stacks two frames, both must be stored, and the frame buffers take 12 of its 17 KB. TinyVP-Net encodes each frame on its own into 64 int8 features and keeps the features of the previous frame, not the frame: 64 bytes in place of 3 KB. A small fully connected head takes the features of both frames.</p>
   </div>
-  <figure>
-    <img src="media/fig3_delay.png" alt="Per-task reward on the chip for DroNet and TinyVP-Net, with and without delay-aware training, and DrQ without delay." loading="lazy" style="max-width:760px;margin:0 auto">
-    <figcaption style="text-align:center">Per-task reward on the chip. Solid bars: zero-delay training; light extensions: delay-aware training; ticks: no delay; diamonds: DrQ.</figcaption>
+  <figure class="fig col">
+    <img src="media/fig4_time.png" alt="DroNet's on-chip time and RAM profile and the two changes that lead to TinyVP-Net." loading="lazy">
+    <figcaption>(a) DroNet's stem takes 10.4 of 14.2 ms (73%), so TinyVP-Net replaces it with a patch convolution. (b) Stored frames are 12 of DroNet's 17 KB of RAM, so TinyVP-Net keeps features of earlier frames instead of the frames themselves. Together they cut latency from 14.2 to 4.4 ms and RAM from 17.0 to 7.9 KB at the same 32×32 input resolution.</figcaption>
   </figure>
-</div></section>
-
-<section id="robots"><div class="wrap">
-  <p class="lab">On Robots</p>
-  <h2>A Quadruped That Sees and Walks from One Chip</h2>
-  <p>On the Unitree Go2 the robot follows a ball seen by its own front camera, with the policy running on the Crazyflie's STM32 connected over USB. We built it in two forms: a vision policy that commands a walking controller, and a single network from pixels to joints.</p>
-  <div class="clips">
-    <div class="clip"><video src="media/two_network.mp4" autoplay muted loop playsinline preload="metadata"></video><p><b>Two Networks, One Chip.</b> Vision policy plus walking controller: 21.7 ms of chip time per 40 ms tick, 96.5% success in simulation.</p></div>
-    <div class="clip"><video src="media/teacher.mp4" autoplay muted loop playsinline preload="metadata"></video><p><b>The Expert.</b> A scripted tracker driving the walking controller, which supervises the students.</p></div>
-    <div class="clip"><video src="media/student_m.mp4" autoplay muted loop playsinline preload="metadata"></video><p><b>TinyVP-Net M Student.</b> The same task from pixels, as a vision policy.</p></div>
-    <div class="clip w"><video src="media/walker_chip.mp4" autoplay muted loop playsinline preload="metadata"></video><p><b>Walking Controller on the STM32.</b> 3.0 ms per step, 0 falls in 2,000 steps with the chip in the loop.</p></div>
-  </div>
-
-  <div class="two wide" style="margin-top:40px">
-    <div>
-      <h3>One Network on the Real Robot</h3>
-      <p>The single network maps the camera and 56 body readings to 12 joint position targets at 50 Hz. In int8 on the STM32 it takes 10.6 ms per inference, and the full round trip from the robot takes 16.2 ms at the median, inside the 20 ms tick.</p>
-      <p>It was trained with the chip's one-tick delay and with randomized gains, torque limits, pushes and sensor noise. In simulation it reaches 95.0% without pushes and 86.0% with 10 N pushes, with no falls. On the real Go2 it ran three 20-second trials with no missed ticks.</p>
-    </div>
-    <div class="tw" style="margin-top:0"><table>
-      <thead><tr><th>One-Network Policy</th><th>Value</th></tr></thead>
-      <tbody>
-        <tr><td>Inference on the STM32</td><td class="n">10.6 ms</td></tr>
-        <tr><td>Round trip, median</td><td class="n">16.2 ms</td></tr>
-        <tr><td>Peak RAM</td><td class="n">9.8 KB</td></tr>
-        <tr><td>Control rate</td><td class="n">50 Hz</td></tr>
-        <tr><td>Sim success, no pushes</td><td class="n">95.0%</td></tr>
-        <tr><td>Sim success, 10 N pushes</td><td class="n">86.0%</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-  <div class="strip"><img src="media/real_filmstrip.png" alt="Ten frames of the 32-pixel images the policy saw on the real Go2, with the red ball approaching." loading="lazy"></div>
-  <p class="cap" style="text-align:left">What the policy saw during a real run on the Go2: its own low-resolution camera input, with the ball approaching across the run.</p>
-
-  <div class="two" style="margin-top:40px;align-items:center">
-    <div class="clip w"><video src="media/crazyflie.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
-    <div>
-      <h3>Crazyflie: Avoiding Moving Obstacles</h3>
-      <p>The same chip runs a full avoidance pipeline for the drone: a CNN with a range head, a tracker and a corridor planner, 18.3 ms for the network and 4.7 ms for planning. With the chip in the loop of the simulator it cleared 19 of 20 runs on fresh seeds, bit-exact with the host.</p>
+  <div class="col">
+    <div class="cmp" id="compare">
+      <div class="cmp-top">
+        <h3>DroNet, MobileNet and TinyVP-Net on the Chip</h3>
+        <div class="seg" role="group" aria-label="Comparison">
+          <button id="cmp-best" aria-pressed="true">Best of Each</button>
+          <button id="cmp-fast" aria-pressed="false">Same 5 ms Budget</button>
+        </div>
+      </div>
+      <div class="legend" id="cmp-legend"></div>
+      <div id="cmp-rows"></div>
+      <p class="cmp-note" id="cmp-note"></p>
     </div>
   </div>
-</div></section>
+</section>
 
-<section id="qa"><div class="wrap narrow">
-  <p class="lab">Questions &amp; Answers</p>
-  <h2>Common Questions</h2>
-  <div class="qa">
-    <details open><summary>Why a Microcontroller and Not a Small GPU?</summary><p>Nano robots carry grams of payload and milliwatts of power. A microcontroller is what fits, and it is the chip most small robots already have. We wanted to know how much of visuomotor control it can do on its own, with no accelerator.</p></details>
-    <details><summary>Why Is Time the Bottleneck and Not Memory?</summary><p>At 32 pixels the small networks use a fraction of the chip's RAM. Making them larger does let them imitate the expert better, but it also makes them act later, and on dynamic tasks the two effects cancel.</p></details>
-    <details><summary>What Does Delay-Aware Training Change?</summary><p>Two things: the label and the input. Each frame is labelled with the expert's action for the moment the student's action will take effect, and the student is also given its previous action. The label does most of the work.</p></details>
-    <details><summary>Does the Chip Run the Flight Software at the Same Time?</summary><p>The numbers here are with the chip running only the policy. With the Crazyflie flight software, 44.9 KB of RAM remains, which every 32-pixel policy above fits in; timing alongside the flight software is in progress.</p></details>
-    <details><summary>Is Everything Trained in Simulation?</summary><p>Yes. Experts and students are trained in MuJoCo, and the Go2 policies were deployed to the real robot without real-world training data.</p></details>
+<section id="training">
+  <div class="col">
+    <h2>Training at the Chip's Own Latency</h2>
+    <p><b>Privileged Expert.</b> We first train an expert MLP policy from privileged simulator states to actions with PPO. The expert's reward on held-out episodes is the denominator of every score.</p>
+    <p><b>Delay-Aware Distillation.</b> We then distill a pixel-conditioned student with DAgger. The first iteration collects data with the expert in control; in the following iterations the student controls a growing share of the steps, and the expert re-labels the visited states with the actions it would have taken. Following DIDA, the student is trained at its own measured on-chip latency, so it learns the action that will be right by the time it lands, and it receives its previous action as an extra input.</p>
+    <p><b>Quantization and Runtime.</b> After training, weights and activations are quantized to 8-bit integers, with ranges calibrated on 8,192 training samples. The policy is exported to a list of integer operations, stored in flash, and executed by an int8 runtime built on Arm's CMSIS-NN kernels, with our own convolution kernels where CMSIS-NN is slow on the Cortex-M4.</p>
   </div>
-</div></section>
+</section>
 
-<footer class="wrap">Robotic Exploration Lab, Massachusetts Institute of Technology. Page layout after the Nerfies project-page template.</footer>
+<section id="results">
+  <div class="col">
+    <h2>Results</h2>
+    <p>We study 14 tasks from the DeepMind Control Suite and two SO-101 arm tasks. Every task has a control period of 40 ms, and the policy sees RGB frames at 32×32 pixels. Every score is the mean reward of the int8 policy over 1,000 held-out episodes as a percentage of the expert's reward, averaged over three seeds, with each action delayed by the latency measured on the chip.</p>
+  </div>
+  <figure class="fig col">
+    <img src="media/fig1_headline.png" alt="Performance against inference time and RAM for DroNet, MobileNet and TinyVP-Net, with DrQ without delay as a dashed line." loading="lazy">
+    <figcaption>Performance against (a) inference time and (b) RAM. TinyVP-Net (yellow) matches the best DroNet (blue) with 3.1× less inference time and 2.1× less RAM, and outperforms every MobileNet (green). DrQ (dashed), a larger policy that cannot fit on an MCU and is evaluated without delay, is only slightly better.</figcaption>
+  </figure>
+  <div class="col">
+    <h3>Small Networks Are Enough</h3>
+    <p class="hyp">A policy small enough to meet the MCU's time and RAM budgets loses little closed-loop performance against a much larger network trained the same way.</p>
+    <p>Across 14 DeepMind Control tasks, trained and evaluated without delay, TinyVP-Net and DroNet reach 86.0% and 86.1% of the expert's reward, only 3% below DrQ at 89.3%, which takes three frames at 84 px and far exceeds the MCU's RAM. On two manipulation tasks with a wrist camera, with delay-aware training on the chip, they reach 92.4% and 93.8%, above every MobileNet size.</p>
+    <h3>Time Runs Out Before Memory Does</h3>
+    <p class="hyp">The best policy for each task uses a fraction of the MCU's RAM. Larger policies are ruled out by the control period, not by memory.</p>
+    <p>At 32×32 pixels, all tiny networks fit in memory. DrQ with the same two frames fits in RAM alongside the flight software, but takes 53.9 ms on the chip, slower than the 40 ms control period. At 64×64 pixels, DroNet exceeds the control period too.</p>
+  </div>
+  <figure class="fig col">
+    <img src="media/fig2_cost.png" alt="Inference time and RAM on the chip for TinyVP-Net, DroNet and DrQ at 32, 64 and 84 pixels." loading="lazy">
+    <figcaption>On-chip inference time (left) and RAM (right), split into stored frames (hatched) and the network. At 64 px only TinyVP-Net fits both budgets.</figcaption>
+  </figure>
+  <div class="col">
+    <h3>Train With the Delay</h3>
+    <p class="hyp">A policy trained without its inference delay loses performance, and the loss grows with its latency. Training with the measured delay recovers most of the loss.</p>
+    <p>Our best-performing policies are much smaller than the largest network that fits on the chip. Without delay compensation, TinyVP-Net scores higher than DroNet on 12 of 14 tasks. Training with the measured chip latency recovers most of the gap and brings both to 85.5–85.8% on average. Past the control period the loss is much harder to recover: DroNet drops from 86.6% at 37 ms to 75.9% at 44 ms.</p>
+  </div>
+  <figure class="fig col">
+    <img src="media/fig3_delay.png" alt="Per-task performance on the chip for DroNet and TinyVP-Net, with and without delay-aware training." loading="lazy">
+    <figcaption>Per-task performance on the chip. Solid bars: trained without delay. Light extensions: trained with the measured chip latency. Black ticks: no delay. Diamonds: DrQ without delay.</figcaption>
+  </figure>
+</section>
 
+<section id="simulation">
+  <div class="col">
+    <h2>In Simulation</h2>
+    <p>On the Go2 we built the ball-tracking policy in two forms: a vision policy that commands a walking controller, and a single network from pixels to joints, the one that runs on the real robot.</p>
+  </div>
+  <div class="wide">
+    <div class="mosaic m3">
+      <figure class="tile sq"><video src="media/one_network.mp4" autoplay muted loop playsinline preload="metadata"></video><span class="pill">One Network</span></figure>
+      <figure class="tile sq"><video src="media/two_network.mp4" autoplay muted loop playsinline preload="metadata"></video><span class="pill">Two Networks, One Chip</span></figure>
+      <figure class="tile sq"><video src="media/teacher.mp4" autoplay muted loop playsinline preload="metadata"></video><span class="pill">Expert</span></figure>
+    </div>
+    <div class="mosaic m2" style="margin-top:8px">
+      <figure class="tile"><video src="media/walker_chip.mp4" autoplay muted loop playsinline preload="metadata"></video><span class="pill">Walking Controller on the STM32</span></figure>
+      <figure class="tile"><video src="media/crazyflie.mp4" autoplay muted loop playsinline preload="metadata"></video><span class="pill">Crazyflie Obstacle Avoidance</span></figure>
+    </div>
+  </div>
+  <div class="col">
+    <div class="caps">
+      <p><b>One Network:</b> Camera image and body readings to 12 joint targets at 50 Hz. Insets show the robot's camera and the 32-pixel image the policy sees.</p>
+      <p><b>Two Networks, One Chip:</b> A vision policy plus a walking controller, 21.7 ms of chip time per 40 ms tick.</p>
+      <p><b>Expert:</b> A scripted tracker that reads the true ball position, driving the walking controller. It supervises the students.</p>
+      <p><b>Walking Controller on the STM32:</b> 3.0 ms per step, no falls in 2,000 steps with the chip in the loop.</p>
+      <p><b>Crazyflie Obstacle Avoidance:</b> A CNN, a tracker and a planner on the same chip, clearing 19 of 20 runs with the chip in the loop.</p>
+    </div>
+  </div>
+</section>
+
+<section id="limitations">
+  <div class="col">
+    <h2>Limitations</h2>
+    <p>We only investigate reactive visuomotor control in single-task settings, and our training setup is limited to simple student-teacher setups in a low-resolution (32×32 pixels) regime. This simple regime is both effective and lets us examine the architecture changes on their own. Tasks that need memory or higher resolution, and training tiny policies directly with RL from pixels, are left for future work.</p>
+  </div>
+</section>
+
+<section id="citation">
+  <div class="col">
+    <h2>Citation</h2>
+    <div class="bib">
+      <button type="button" id="copy-bib">Copy</button>
+<pre id="bibtex">@misc{tinyvpnet2026,
+  title        = {Can We Train Visuomotor Policies for Resource-Constrained Microcontrollers?},
+  author       = {{Robotic Exploration Lab}},
+  year         = {2026},
+  howpublished = {\url{https://roboticexplorationlab.org/tinyvp/}}
+}</pre>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>Robotic Exploration Lab, Massachusetts Institute of Technology</footer>
+
+<script>
+{
+  const heroVideo = document.getElementById("hero-video");
+  const portrait = window.matchMedia("(max-aspect-ratio: 4/5)").matches;
+  heroVideo.poster = portrait ? "media/hero_portrait_poster.jpg" : "media/hero_poster.jpg";
+  heroVideo.src = portrait ? "media/hero_portrait.mp4" : "media/hero.mp4";
+
+  const colors = { tvp: "#e3a10e", dronet: "#2f6fd6", mbnet: "#3a9a5b" };
+  const views = {
+    best: {
+      nets: [
+        { key: "tvp", name: "TinyVP-Net S", reward: 86.4, ms: 4.35, kb: 7.9, macs: 0.21, params: 53 },
+        { key: "dronet", name: "DroNet, Half Width", reward: 86.8, ms: 14.22, kb: 17.0, macs: 0.82, params: 88 },
+        { key: "mbnet", name: "MobileNet, Best Size", reward: 84.3, ms: 31.36, kb: 27.8, macs: 1.47, params: 84 }
+      ],
+      note: "The best network of each family. TinyVP-Net matches DroNet's performance in under a third of the time and with less than half the RAM. MobileNet's depthwise layers cut MACs on paper but run slowly on a Cortex-M4."
+    },
+    fast: {
+      nets: [
+        { key: "tvp", name: "TinyVP-Net S", reward: 86.4, ms: 4.35, kb: 7.9, macs: 0.21, params: 53 },
+        { key: "dronet", name: "DroNet, 1/8 Width", reward: 75.6, ms: 4.86, kb: 13.6, macs: 0.17, params: 11 },
+        { key: "mbnet", name: "MobileNet, Smallest", reward: 76.3, ms: 4.75, kb: 14.6, macs: 0.15, params: 9.6 }
+      ],
+      note: "At the same 5 ms budget, the baselines must shrink to a handful of channels. TinyVP-Net spends the same time on more useful compute and scores 10 points higher with about 40% less RAM."
+    }
+  };
+  const metrics = [
+    { field: "reward", label: "Performance", unit: "% of Expert", fmt: v => v.toFixed(1) + "%", max: 100 },
+    { field: "ms", label: "Inference Time", unit: "On the STM32F405", fmt: v => v.toFixed(1) + " ms", max: 32 },
+    { field: "kb", label: "Peak RAM", unit: "Frames + Activations", fmt: v => v.toFixed(1) + " KB", max: 28 },
+    { field: "macs", label: "MACs", unit: "Per Inference", fmt: v => v.toFixed(2) + " M", max: 1.5 },
+    { field: "params", label: "Parameters", unit: "Int8 Weights", fmt: v => (v < 10 ? v.toFixed(1) : v.toFixed(0)) + "k", max: 90 }
+  ];
+  const rowsElement = document.getElementById("cmp-rows");
+  const legendElement = document.getElementById("cmp-legend");
+  const noteElement = document.getElementById("cmp-note");
+  const buttons = { best: document.getElementById("cmp-best"), fast: document.getElementById("cmp-fast") };
+
+  function render(viewName) {
+    const view = views[viewName];
+    legendElement.innerHTML = view.nets.map(net => `<span><i style="background:${colors[net.key]}"></i>${net.name}</span>`).join("");
+    rowsElement.innerHTML = metrics.map(metric => {
+      const bars = view.nets.map(net => {
+        const value = net[metric.field];
+        const width = Math.max(1.5, Math.min(100, 100 * value / metric.max));
+        return `<div class="bar"><div class="track"><div class="fill" style="width:${width}%;background:${colors[net.key]}"></div></div><span class="val">${metric.fmt(value)}</span></div>`;
+      }).join("");
+      return `<div class="metric"><div class="name">${metric.label}<small>${metric.unit}</small></div><div class="bars">${bars}</div></div>`;
+    }).join("");
+    noteElement.textContent = view.note;
+    for (const name in buttons) buttons[name].setAttribute("aria-pressed", String(name === viewName));
+  }
+  buttons.best.addEventListener("click", () => render("best"));
+  buttons.fast.addEventListener("click", () => render("fast"));
+  render("best");
+
+  const copyButton = document.getElementById("copy-bib");
+  copyButton.addEventListener("click", async () => {
+    const bibText = document.getElementById("bibtex").textContent;
+    try {
+      await navigator.clipboard.writeText(bibText);
+      copyButton.textContent = "Copied";
+    } catch (error) {
+      copyButton.textContent = "Select and copy";
+    }
+    setTimeout(() => { copyButton.textContent = "Copy"; }, 1800);
+  });
+}
+</script>
 </body>
 </html>
